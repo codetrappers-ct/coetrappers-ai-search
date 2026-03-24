@@ -1,12 +1,12 @@
-# Coetrappers AI Search
+# Codetrappers AI Search
 
-`coetrappers-ai-search` is a ai-enabled wordpress plugin for the Coetrappers project set.
+`codetrappers-ai-search` is a ai-enabled wordpress plugin for the Codetrappers project set.
 Starter AI search plugin with semantic-search oriented indexing hooks.
 The codebase is scaffolded to be a clean starting point, not a complete production feature.
 
 ## Project Summary
 
-- Slug: `coetrappers-ai-search`
+- Slug: `codetrappers-ai-search`
 - Type: AI-enabled WordPress plugin
 - Focus: ai, search, embeddings
 
@@ -32,8 +32,8 @@ The codebase is scaffolded to be a clean starting point, not a complete producti
 
 ## How To Extend It
 
-- Activate `coetrappers-ai-search` from the Plugins screen.
-- Use `coetrappers-ai-search.php` as the primary bootstrap file for extension work.
+- Activate `codetrappers-ai-search` from the Plugins screen.
+- Use `codetrappers-ai-search.php` as the primary bootstrap file for extension work.
 - Keep feature logic inside dedicated classes rather than expanding the root file.
 
 ## Development Notes

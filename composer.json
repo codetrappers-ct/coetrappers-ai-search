@@ -1,5 +1,5 @@
 {
-  "name": "coetrappers/coetrappers-ai-search",
+  "name": "codetrappers/codetrappers-ai-search",
   "description": "Starter AI search plugin with semantic-search oriented indexing hooks.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
@@ -8,7 +8,7 @@
   },
   "autoload": {
     "psr-4": {
-      "Coetrappers\\\\CoetrappersAiSearch\\\\": "includes/"
+      "Codetrappers\\\\CodetrappersAiSearch\\\\": "includes/"
     }
   }
 }

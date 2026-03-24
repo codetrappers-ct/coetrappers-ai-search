@@ -1,25 +1,25 @@
 <?php
-namespace Coetrappers\CoetrappersAiSearch;
+namespace Codetrappers\CodetrappersAiSearch;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CoetrappersAiSearchPlugin {
-	const OPTION_KEY = 'coetrappers-ai-search_settings';
+class CodetrappersAiSearchPlugin {
+	const OPTION_KEY = 'codetrappers-ai-search_settings';
 
 	public function boot() {
 		add_action( 'init', array( $this, 'register_post_meta' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_notices', array( $this, 'render_admin_notice' ) );
         add_action( 'admin_menu', array( $this, 'register_ai_page' ) );
-        add_action( 'admin_post_coetrappers_ai_search_generate', array( $this, 'handle_generation' ) );
+        add_action( 'admin_post_codetrappers_ai_search_generate', array( $this, 'handle_generation' ) );
 	}
 
 	public function register_post_meta() {
 		register_post_meta(
 			'',
-			'_coetrappers-ai-search_status',
+			'_codetrappers-ai-search_status',
 			array(
 				'show_in_rest'      => true,
 				'single'            => true,
@@ -35,7 +35,7 @@ class CoetrappersAiSearchPlugin {
 	public function register_settings() {
 		register_setting(
 			'general',
-			'coetrappers-ai-search_settings',
+			'codetrappers-ai-search_settings',
 			array(
 				'type'              => 'array',
 				'sanitize_callback' => array( $this, 'sanitize_settings' ),
@@ -77,7 +77,7 @@ class CoetrappersAiSearchPlugin {
 
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-		if ( ! $screen || 'settings_page_coetrappers-ai-search' === $screen->id ) {
+		if ( ! $screen || 'settings_page_codetrappers-ai-search' === $screen->id ) {
 			return;
 		}
 
@@ -89,17 +89,17 @@ class CoetrappersAiSearchPlugin {
 
 		printf(
 			'<div class="notice notice-info"><p>%s</p></div>',
-			esc_html__( 'Coetrappers AI Search starter is active. Extend the bootstrap logic in includes/class-coetrappers-ai-search.php.', 'coetrappers-ai-search' )
+			esc_html__( 'Codetrappers AI Search starter is active. Extend the bootstrap logic in includes/class-codetrappers-ai-search.php.', 'codetrappers-ai-search' )
 		);
 	}
 
     public function register_ai_page() {
         add_submenu_page(
             'options-general.php',
-            __( 'Coetrappers AI Search', 'coetrappers-ai-search' ),
-            __( 'Coetrappers AI Search', 'coetrappers-ai-search' ),
+            __( 'Codetrappers AI Search', 'codetrappers-ai-search' ),
+            __( 'Codetrappers AI Search', 'codetrappers-ai-search' ),
             'manage_options',
-            'coetrappers-ai-search',
+            'codetrappers-ai-search',
             array( $this, 'render_ai_page' )
         );
     }
@@ -109,19 +109,19 @@ class CoetrappersAiSearchPlugin {
             return;
         }
 
-        $output = get_transient( 'coetrappers-ai-search_last_output' );
+        $output = get_transient( 'codetrappers-ai-search_last_output' );
         ?>
         <div class="wrap">
-            <h1><?php echo esc_html__( 'Coetrappers AI Search', 'coetrappers-ai-search' ); ?></h1>
-            <p><?php echo esc_html__( 'This starter page wires WordPress admin UI to a replaceable AI provider.', 'coetrappers-ai-search' ); ?></p>
+            <h1><?php echo esc_html__( 'Codetrappers AI Search', 'codetrappers-ai-search' ); ?></h1>
+            <p><?php echo esc_html__( 'This starter page wires WordPress admin UI to a replaceable AI provider.', 'codetrappers-ai-search' ); ?></p>
             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-                <?php wp_nonce_field( 'coetrappers-ai-search_generate' ); ?>
-                <input type="hidden" name="action" value="coetrappers_ai_search_generate" />
-                <textarea name="prompt" class="large-text code" rows="8" placeholder="<?php echo esc_attr__( 'Enter a prompt or source content.', 'coetrappers-ai-search' ); ?>"></textarea>
-                <p><button type="submit" class="button button-primary"><?php echo esc_html__( 'Generate', 'coetrappers-ai-search' ); ?></button></p>
+                <?php wp_nonce_field( 'codetrappers-ai-search_generate' ); ?>
+                <input type="hidden" name="action" value="codetrappers_ai_search_generate" />
+                <textarea name="prompt" class="large-text code" rows="8" placeholder="<?php echo esc_attr__( 'Enter a prompt or source content.', 'codetrappers-ai-search' ); ?>"></textarea>
+                <p><button type="submit" class="button button-primary"><?php echo esc_html__( 'Generate', 'codetrappers-ai-search' ); ?></button></p>
             </form>
             <?php if ( ! empty( $output ) ) : ?>
-                <h2><?php echo esc_html__( 'Latest Output', 'coetrappers-ai-search' ); ?></h2>
+                <h2><?php echo esc_html__( 'Latest Output', 'codetrappers-ai-search' ); ?></h2>
                 <pre style="white-space: pre-wrap;"><?php echo esc_html( $output ); ?></pre>
             <?php endif; ?>
         </div>
@@ -130,17 +130,17 @@ class CoetrappersAiSearchPlugin {
 
     public function handle_generation() {
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'You are not allowed to perform this action.', 'coetrappers-ai-search' ) );
+            wp_die( esc_html__( 'You are not allowed to perform this action.', 'codetrappers-ai-search' ) );
         }
 
-        check_admin_referer( 'coetrappers-ai-search_generate' );
+        check_admin_referer( 'codetrappers-ai-search_generate' );
 
         $prompt = isset( $_POST['prompt'] ) ? sanitize_textarea_field( wp_unslash( $_POST['prompt'] ) ) : '';
         $result = $this->generate_placeholder_response( $prompt );
 
-        set_transient( 'coetrappers-ai-search_last_output', $result, HOUR_IN_SECONDS );
+        set_transient( 'codetrappers-ai-search_last_output', $result, HOUR_IN_SECONDS );
 
-        wp_safe_redirect( admin_url( 'options-general.php?page=coetrappers-ai-search' ) );
+        wp_safe_redirect( admin_url( 'options-general.php?page=codetrappers-ai-search' ) );
         exit;
     }
 
@@ -148,11 +148,11 @@ class CoetrappersAiSearchPlugin {
         $trimmed_prompt = trim( (string) $prompt );
 
         if ( '' === $trimmed_prompt ) {
-            return __( 'No prompt was provided. Replace this placeholder with an actual AI provider call.', 'coetrappers-ai-search' );
+            return __( 'No prompt was provided. Replace this placeholder with an actual AI provider call.', 'codetrappers-ai-search' );
         }
 
         return sprintf(
-            __( 'Placeholder response for: %s', 'coetrappers-ai-search' ),
+            __( 'Placeholder response for: %s', 'codetrappers-ai-search' ),
             $trimmed_prompt
         );
     }
